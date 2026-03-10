@@ -1,0 +1,1074 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>CareerCompass – Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f3eeff;
+            --bg2: #ebe1fd;
+            --card: #ffffff;
+            --card2: #f9f5ff;
+            --border: #d9cef5;
+            --border2: #c5b6ef;
+            --violet: #7c3aed;
+            --violet2: #9d67f5;
+            --violet-l: #a78bfa;
+            --violet-ll: #c4b5fd;
+            --violet-p: #ede9fe;
+            --violet-d: #4c1d95;
+            --violet-m: #6d28d9;
+            --text: #2d0f6b;
+            --text2: #3b1f72;
+            --text3: #5a3a8a;
+            --accent: #6d28d9;
+            --danger: #ef4444;
+            --success: #10b981;
+            --shadow: 0 2px 16px rgba(124,58,237,0.09);
+            --shadow2: 0 6px 32px rgba(124,58,237,0.15);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans',sans-serif;
+            min-height: 100vh;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        nav {
+            background: #fff;
+            border-bottom: 1.5px solid var(--border);
+            padding: 0 28px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 2px 14px rgba(124,58,237,0.08);
+        }
+
+        .nav-brand {
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--violet);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-r {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-email {
+            color: var(--text3);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .btn-so {
+            background: var(--violet-p);
+            border: 1.5px solid var(--violet-ll);
+            color: var(--violet);
+            padding: 7px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: 'DM Sans',sans-serif;
+        }
+
+            .btn-so:hover {
+                background: var(--violet);
+                color: #fff;
+                border-color: var(--violet);
+            }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 28px 20px 60px;
+        }
+
+        .welcome {
+            background: linear-gradient(135deg,#7c3aed 0%,#9d67f5 60%,#c4b5fd 100%);
+            border-radius: var(--radius);
+            padding: 30px 36px;
+            color: #fff;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .welcome::after {
+                content: '🧭';
+                position: absolute;
+                right: 36px;
+                top: 50%;
+                transform: translateY(-50%);
+                font-size: 72px;
+                opacity: .15;
+            }
+
+            .welcome h1 {
+                font-family: 'Cormorant Garamond',serif;
+                font-size: 28px;
+                font-weight: 700;
+                margin-bottom: 6px;
+            }
+
+            .welcome p {
+                opacity: .92;
+                font-size: 13.5px;
+                font-weight: 500;
+            }
+
+        .feat-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .feat-card {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 26px;
+            cursor: pointer;
+            transition: all .25s;
+            box-shadow: var(--shadow);
+        }
+
+            .feat-card:hover {
+                border-color: var(--violet2);
+                box-shadow: var(--shadow2);
+                transform: translateY(-2px);
+            }
+
+            .feat-card .ficon {
+                font-size: 28px;
+                margin-bottom: 12px;
+            }
+
+            .feat-card h3 {
+                font-size: 15px;
+                font-weight: 700;
+                color: var(--text);
+                margin-bottom: 6px;
+            }
+
+            .feat-card p {
+                font-size: 12.5px;
+                color: var(--text3);
+                font-weight: 500;
+                line-height: 1.55;
+            }
+
+        .section {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .sec-title {
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .fg {
+            margin-bottom: 20px;
+        }
+
+        .fl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .frow {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        select, input[type=number] {
+            width: 100%;
+            background: var(--bg2);
+            border: 1.5px solid var(--border);
+            color: var(--text);
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-family: 'DM Sans',sans-serif;
+            font-weight: 500;
+            outline: none;
+            transition: border-color .2s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+            select:focus, input:focus {
+                border-color: var(--violet2);
+            }
+
+            select option {
+                background: #fff;
+            }
+
+        .pgrid {
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            gap: 10px;
+        }
+
+        .pbtn {
+            background: var(--card2);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 8px;
+            cursor: pointer;
+            transition: all .2s;
+            text-align: center;
+            color: var(--text2);
+            font-family: 'DM Sans',sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+            .pbtn .pi {
+                font-size: 24px;
+                display: block;
+                margin-bottom: 6px;
+            }
+
+            .pbtn:hover, .pbtn.active {
+                background: var(--violet-p);
+                border-color: var(--violet);
+                color: var(--violet);
+            }
+
+        .btn-p {
+            width: 100%;
+            background: linear-gradient(135deg,var(--violet),var(--violet2));
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all .2s;
+            font-family: 'DM Sans',sans-serif;
+            box-shadow: 0 4px 18px rgba(124,58,237,0.28);
+        }
+
+            .btn-p:hover {
+                opacity: .9;
+                transform: translateY(-1px);
+                box-shadow: 0 8px 28px rgba(124,58,237,0.38);
+            }
+
+            .btn-p:disabled {
+                opacity: .4;
+                cursor: not-allowed;
+                transform: none;
+            }
+
+        #resultBox {
+            display: none;
+            background: linear-gradient(135deg,rgba(124,58,237,0.07),rgba(76,29,149,0.04));
+            border: 1.5px solid rgba(124,58,237,0.25);
+            border-radius: 14px;
+            padding: 24px;
+            margin-top: 22px;
+            animation: fadeUp .4s ease;
+        }
+
+        .rh {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .rdeg {
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .rspec {
+            font-size: 13px;
+            color: var(--text3);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .cbadge {
+            background: var(--violet-p);
+            border: 1.5px solid var(--violet-ll);
+            color: var(--violet);
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .sub-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: .9px;
+            margin: 16px 0 10px;
+            padding-bottom: 8px;
+            border-bottom: 1.5px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .jobs-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .jtag {
+            background: var(--violet-p);
+            border: 1.5px solid var(--violet-ll);
+            color: var(--violet);
+            padding: 5px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .lgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .lcard {
+            background: var(--card2);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 13px 14px;
+            text-decoration: none;
+            transition: all .22s;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+            .lcard:hover {
+                border-color: var(--violet-ll);
+                background: var(--violet-p);
+                transform: translateY(-1px);
+            }
+
+        .licon {
+            font-size: 18px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .linfo {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .lpl {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            margin-bottom: 3px;
+        }
+
+        .lname {
+            font-size: 12.5px;
+            color: var(--text);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .lmeta {
+            font-size: 11px;
+            color: var(--text3);
+            font-weight: 500;
+            margin-top: 3px;
+        }
+
+        .pc {
+            color: #0056d2;
+        }
+
+        .pu {
+            color: #a435f0;
+        }
+
+        .py {
+            color: #e00;
+        }
+
+        .pf {
+            color: #22c55e;
+        }
+
+        .pn {
+            color: #d97706;
+        }
+
+        .pe {
+            color: #b45309;
+        }
+
+        .pl {
+            color: #0077b5;
+        }
+
+        .pi2 {
+            color: #0088cc;
+        }
+
+        .pli {
+            color: #e91e63;
+        }
+
+        .hitem {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            background: var(--card2);
+            border: 1.5px solid var(--border);
+            border-radius: 11px;
+            margin-bottom: 10px;
+            transition: all .2s;
+        }
+
+            .hitem:hover {
+                border-color: var(--border2);
+            }
+
+        .hdeg {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .hmeta {
+            font-size: 12px;
+            color: var(--text3);
+            font-weight: 500;
+            margin-top: 3px;
+        }
+
+        .hr2 {
+            text-align: right;
+        }
+
+        .hconf {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--violet);
+        }
+
+        .hdate {
+            font-size: 11px;
+            color: var(--text3);
+            font-weight: 500;
+        }
+
+        .no-h {
+            text-align: center;
+            color: var(--text3);
+            font-weight: 500;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        #trendsPanel {
+            display: none;
+            animation: fadeUp .35s ease;
+        }
+
+            #trendsPanel.show {
+                display: block;
+            }
+
+        .trends-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--violet-p);
+            border: 1.5px solid var(--violet-ll);
+            color: var(--violet);
+            padding: 7px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+            margin-bottom: 20px;
+            font-family: 'DM Sans',sans-serif;
+        }
+
+            .trends-back:hover {
+                background: var(--violet);
+                color: #fff;
+            }
+
+        .trends-stats {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .tstat {
+            background: var(--card2);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .tstat-val {
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--violet);
+            line-height: 1;
+        }
+
+        .tstat-lbl {
+            font-size: 11.5px;
+            color: var(--text3);
+            font-weight: 500;
+            margin-top: 5px;
+            line-height: 1.3;
+        }
+
+        .t-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .t-tab {
+            padding: 8px 18px;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            background: var(--card2);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+            color: var(--text2);
+            font-family: 'DM Sans',sans-serif;
+        }
+
+            .t-tab.active {
+                background: var(--violet);
+                border-color: var(--violet);
+                color: #fff;
+            }
+
+        .t-pane {
+            display: none;
+        }
+
+            .t-pane.active {
+                display: block;
+                animation: fadeUp .3s ease;
+            }
+
+        .tgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .tcard {
+            background: var(--card2);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: border-color .2s;
+        }
+
+            .tcard:hover {
+                border-color: var(--border2);
+            }
+
+        .thead2 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 8px;
+        }
+
+        .ttitle {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .bh {
+            background: var(--violet-p);
+            color: var(--violet);
+            border: 1.5px solid var(--violet-ll);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        .bm {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1.5px solid #fde68a;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        .tbar-track {
+            height: 7px;
+            background: var(--bg2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 8px 0 10px;
+        }
+
+        .tbar-fill {
+            height: 100%;
+            background: linear-gradient(90deg,var(--violet),var(--violet2));
+            border-radius: 4px;
+        }
+
+        .tstats-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .tst {
+            font-size: 11.5px;
+            color: var(--text3);
+            font-weight: 500;
+        }
+
+            .tst span {
+                color: var(--text);
+                font-weight: 700;
+                display: block;
+                margin-bottom: 1px;
+            }
+
+        .stable {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+            .stable th {
+                background: var(--violet-p);
+                color: var(--text2);
+                font-weight: 700;
+                text-align: left;
+                padding: 10px 14px;
+                font-size: 11.5px;
+                text-transform: uppercase;
+                letter-spacing: .5px;
+            }
+
+            .stable td {
+                padding: 11px 14px;
+                border-bottom: 1.5px solid var(--border);
+                font-weight: 500;
+            }
+
+            .stable tr:last-child td {
+                border: none;
+            }
+
+            .stable tr:nth-child(even) td {
+                background: var(--card2);
+            }
+
+            .stable td:first-child {
+                font-weight: 700;
+                color: var(--text);
+            }
+
+            .stable td:last-child {
+                color: var(--violet);
+                font-weight: 700;
+            }
+
+        .egrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .ecard {
+            background: var(--card2);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .etitle {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .edesc {
+            font-size: 12px;
+            color: var(--text3);
+            font-weight: 500;
+            line-height: 1.55;
+            margin-bottom: 8px;
+        }
+
+        .etags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .etag {
+            background: var(--violet-p);
+            border: 1.5px solid var(--violet-ll);
+            color: var(--violet);
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .spin {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255,255,255,.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: sp .7s linear infinite;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        @keyframes sp {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @media(max-width:768px) {
+            .feat-row, .frow, .lgrid, .tgrid, .egrid, .trends-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .pgrid {
+                grid-template-columns: repeat(3,1fr);
+            }
+
+            .t-tabs {
+                gap: 5px;
+            }
+
+            .t-tab {
+                padding: 7px 12px;
+                font-size: 12px;
+            }
+
+            nav {
+                padding: 0 16px;
+            }
+
+            .container {
+                padding: 16px 14px 50px;
+            }
+
+            .welcome {
+                padding: 22px 20px;
+            }
+
+                .welcome h1 {
+                    font-size: 22px;
+                }
+
+            .section {
+                padding: 20px 16px;
+            }
+
+            .stable {
+                font-size: 12px;
+            }
+
+                .stable th, .stable td {
+                    padding: 9px 10px;
+                }
+
+            .trends-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:400px) {
+            .pgrid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .trends-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-brand">🧭 CareerCompass</div>
+        <div class="nav-r">
+            <span class="nav-email" id="navEmail"></span>
+            <button class="btn-so" onclick="logout()">Sign Out</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h1>Welcome back, <span id="wName">User</span> 👋</h1>
+            <p>Discover your perfect career path using ML trained on 100,000+ job records.</p>
+        </div>
+
+        <div class="feat-row">
+            <div class="feat-card" onclick="showCareerSection()">
+                <div class="ficon">🎓</div>
+                <h3>12th Standard Career Path</h3>
+                <p>Enter your stream, subject marks and personality to get your personalized degree and career recommendation.</p>
+            </div>
+            <div class="feat-card" onclick="showTrendsSection()">
+                <div class="ficon">📊</div>
+                <h3>Job Trends &amp; Market Analysis</h3>
+                <p>View current industry demand, top growing sectors, and salary insights across tech and non-tech fields.</p>
+            </div>
+        </div>
+
+        <div class="section" id="careerSection">
+            <div class="sec-title">🔍 Discover Your Career Path</div>
+            <div class="fg">
+                <label class="fl">Higher Secondary Stream</label>
+                <select id="stream" onchange="updateSubs()">
+                    <option value="">Select Your Stream</option>
+                    <option value="science">Science (PCM) — Physics, Chemistry, Mathematics</option>
+                    <option value="science-bio">Science (PCB) — Physics, Chemistry, Biology</option>
+                    <option value="commerce">Commerce — Accountancy, Business Studies, Economics</option>
+                    <option value="arts">Arts / Humanities — History, Geography, Political Science</option>
+                </select>
+            </div>
+            <div class="fg">
+                <label class="fl">Subject Marks (out of 100)</label>
+                <div class="frow">
+                    <div><label class="fl" style="font-size:10px;margin-bottom:6px" id="s1l">Subject 1</label><input type="number" id="s1" min="0" max="100" placeholder="Marks"></div>
+                    <div><label class="fl" style="font-size:10px;margin-bottom:6px" id="s2l">Subject 2</label><input type="number" id="s2" min="0" max="100" placeholder="Marks"></div>
+                    <div><label class="fl" style="font-size:10px;margin-bottom:6px" id="s3l">Subject 3</label><input type="number" id="s3" min="0" max="100" placeholder="Marks"></div>
+                    <div><label class="fl" style="font-size:10px;margin-bottom:6px" id="s4l">Subject 4</label><input type="number" id="s4" min="0" max="100" placeholder="Marks"></div>
+                </div>
+            </div>
+            <div class="fg">
+                <label class="fl">Your Personality Type</label>
+                <div class="pgrid">
+                    <button type="button" class="pbtn" onclick="selP(this,'analytical')"><span class="pi">🧠</span>Analytical</button>
+                    <button type="button" class="pbtn" onclick="selP(this,'social')"><span class="pi">🤝</span>Social</button>
+                    <button type="button" class="pbtn" onclick="selP(this,'creative')"><span class="pi">🎨</span>Creative</button>
+                    <button type="button" class="pbtn" onclick="selP(this,'entrepreneurial')"><span class="pi">🚀</span>Entrepreneurial</button>
+                    <button type="button" class="pbtn" onclick="selP(this,'technical')"><span class="pi">⚙️</span>Technical</button>
+                </div>
+            </div>
+            <button type="button" class="btn-p" id="findBtn" onclick="findCareer()">🔮 Find My Career Path</button>
+            <div id="resultBox">
+                <div class="rh">
+                    <div><div class="rdeg" id="rDeg"></div><div class="rspec" id="rSpec"></div></div>
+                    <div class="cbadge" id="rConf"></div>
+                </div>
+                <div class="sub-lbl">💼 Job Opportunities</div>
+                <div class="jobs-row" id="rJobs"></div>
+                <div class="sub-lbl" style="margin-top:20px">📚 Recommended Courses — Matched to Your Degree &amp; Jobs</div>
+                <div class="lgrid" id="rCourses"></div>
+                <div class="sub-lbl" style="margin-top:8px">🏢 Internship Opportunities</div>
+                <div class="lgrid" id="rIntern"></div>
+            </div>
+        </div>
+
+        <div class="section" id="trendsPanel" style="display:none;">
+            <button class="trends-back" onclick="showCareerSection()">← Back to Career Path</button>
+            <div class="sec-title">📊 Job Trends &amp; Market Analysis</div>
+            <p style="font-size:13px;color:var(--text3);font-weight:500;margin-bottom:22px;">Industry demand, growth rates &amp; salary benchmarks — India 2025</p>
+            <div class="trends-stats">
+                <div class="tstat"><div class="tstat-val">+23%</div><div class="tstat-lbl">Tech Jobs Growth (2024–25)</div></div>
+                <div class="tstat"><div class="tstat-val">₹8.5L</div><div class="tstat-lbl">Avg. Fresher CTC (Tech)</div></div>
+                <div class="tstat"><div class="tstat-val">4.2M</div><div class="tstat-lbl">New Jobs by 2026 (India)</div></div>
+                <div class="tstat"><div class="tstat-val">62%</div><div class="tstat-lbl">Employers Hiring Freshers</div></div>
+            </div>
+            <div class="t-tabs">
+                <button class="t-tab active" onclick="swTrTab('tech',this)">💻 Tech</button>
+                <button class="t-tab" onclick="swTrTab('nontech',this)">🏥 Non-Tech</button>
+                <button class="t-tab" onclick="swTrTab('salary',this)">💰 Salary</button>
+                <button class="t-tab" onclick="swTrTab('emerging',this)">🚀 Emerging</button>
+            </div>
+            <div class="t-pane active" id="tr-tech">
+                <div class="tgrid">
+                    <div class="tcard"><div class="thead2"><span class="ttitle">🤖 AI &amp; Machine Learning</span><span class="bh">+45%</span></div><div class="tbar-track"><div class="tbar-fill" style="width:90%"></div></div><div class="tstats-row"><div class="tst"><span>₹12–35 LPA</span>Salary</div><div class="tst"><span>185K+</span>Open Roles</div><div class="tst"><span>Very High</span>Demand</div></div></div>
+                    <div class="tcard"><div class="thead2"><span class="ttitle">📊 Data Science &amp; Analytics</span><span class="bh">+38%</span></div><div class="tbar-track"><div class="tbar-fill" style="width:82%"></div></div><div class="tstats-row"><div class="tst"><span>₹8–28 LPA</span>Salary</div><div class="tst"><span>140K+</span>Open Roles</div><div class="tst"><span>Very High</span>Demand</div></div></div>
+                    <div class="tcard"><div class="thead2"><span class="ttitle">☁️ Cloud Computing</span><span class="bh">+35%</span></div><div class="tbar-track"><div class="tbar-fill" style="width:78%"></div></div><div class="tstats-row"><div class="tst"><span>₹10–32 LPA</span>Salary</div><div class="tst"><span>120K+</span>Open Roles</div><div class="tst"><span>High</span>Demand</div></div></div>
+                    <div class="tcard"><div class="thead2"><span class="ttitle">🔐 Cybersecurity</span><span class="bh">+32%</span></div><div class="tbar-track"><div class="tbar-fill" style="width:74%"></div></div><div class="tstats-row"><div class="tst"><span>₹9–30 LPA</span>Salary</div><div class="tst"><span>95K+</span>Open Roles</div><div class="tst"><span>High</span>Demand</div></div></div>
+                    <div class="tcard"><div class="thead2"><span class="ttitle">🌐 Full Stack Development</span><span class="bm">+28%</span></div><div class="tbar-track"><div class="tbar-fill" style="width:68%"></div></div><div class="tstats-row"><div class="tst"><span>₹6–22 LPA</span>Salary</div><div class="tst"><span>200K+</span>Open Roles</div><div class="tst"><span>High</span>Demand</div></div></div>
+                    <div class="tcard"><div class="thead2"><span class="ttitle">⚙️ DevOps &amp; MLOps</span><span class="bm">+26%</span></div><div class="tbar-track"><div class="tbar-fill" style="width:64%"></div></div><div class="tstats-row"><div class="tst"><span>₹10–28 LPA</span>Salary</div><div class="tst"><span>75K+</span>Open Roles</div><div class="tst"><span>High</span>Demand</div></div></div>
+                </div>
+            </div>
+            <div class="t-pane" id="tr-nontech">
+                <div class="tgrid">
+                    <div class="tcard"><div class="thead2"><span class="ttitle">🏥 Healthcare &amp; Pharma</span><span class="bh">+30%</span></div><div class="tbar-track"><div class="tbar-fill" style="width:72%"></div></div><div class="tstats-row"><div class="tst"><span>₹5–20 LPA</span>Salary</div><div class="tst"><span>300K+</span>Open Roles</div><div class="tst"><span>Very High</span>Demand</div></div></div>
+                    <div class="tcard"><div class="thead2"><span class="ttitle">📱 Digital Marketing</span><span class="bh">+34%</span></div><div class="tbar-track"><div class="tbar-fill" style="width:76%"></div></div><div class="tstats-row"><div class="tst"><span>₹4–18 LPA</span>Salary</div><div class="tst"><span>180K+</span>Open Roles</div><div class="tst"><span>High</span>Demand</div></div></div>
+                    <div class="tcard"><div class="thead2"><span class="ttitle">💼 Finance &amp; FinTech</span><span class="bm">+22%</span></div><div class="tbar-track"><div class="tbar-fill" style="width:60%"></div></div><div class="tstats-row"><div class="tst"><span>₹6–25 LPA</span>Salary</div><div class="tst"><span>140K+</span>Open Roles</div><div class="tst"><span>High</span>Demand</div></div></div>
+                    <div class="tcard"><div class="thead2"><span class="ttitle">🎨 UX / UI Design</span><span class="bm">+24%</span></div><div class="tbar-track"><div class="tbar-fill" style="width:62%"></div></div><div class="tstats-row"><div class="tst"><span>₹5–20 LPA</span>Salary</div><div class="tst"><span>90K+</span>Open Roles</div><div class="tst"><span>High</span>Demand</div></div></div>
+                    <div class="tcard"><div class="thead2"><span class="ttitle">🎓 EdTech &amp; Education</span><span class="bm">+20%</span></div><div class="tbar-track"><div class="tbar-fill" style="width:55%"></div></div><div class="tstats-row"><div class="tst"><span>₹3–14 LPA</span>Salary</div><div class="tst"><span>120K+</span>Open Roles</div><div class="tst"><span>Medium</span>Demand</div></div></div>
+                    <div class="tcard"><div class="thead2"><span class="ttitle">⚖️ Legal &amp; Compliance</span><span class="bm">+18%</span></div><div class="tbar-track"><div class="tbar-fill" style="width:50%"></div></div><div class="tstats-row"><div class="tst"><span>₹5–22 LPA</span>Salary</div><div class="tst"><span>80K+</span>Open Roles</div><div class="tst"><span>Medium</span>Demand</div></div></div>
+                </div>
+            </div>
+            <div class="t-pane" id="tr-salary">
+                <div style="overflow-x:auto;">
+                    <table class="stable">
+                        <thead><tr><th>Career Role</th><th>Entry (0–2 yrs)</th><th>Mid (3–5 yrs)</th><th>Senior (7+ yrs)</th></tr></thead>
+                        <tbody>
+                            <tr><td>ML / AI Engineer</td><td>₹8–12 LPA</td><td>₹18–28 LPA</td><td>₹35–60 LPA</td></tr>
+                            <tr><td>Data Scientist</td><td>₹6–10 LPA</td><td>₹15–25 LPA</td><td>₹28–50 LPA</td></tr>
+                            <tr><td>Cloud Architect</td><td>₹8–12 LPA</td><td>₹18–30 LPA</td><td>₹35–65 LPA</td></tr>
+                            <tr><td>Cybersecurity Analyst</td><td>₹5–9 LPA</td><td>₹12–22 LPA</td><td>₹28–45 LPA</td></tr>
+                            <tr><td>Full Stack Developer</td><td>₹4–8 LPA</td><td>₹10–20 LPA</td><td>₹22–40 LPA</td></tr>
+                            <tr><td>DevOps Engineer</td><td>₹6–10 LPA</td><td>₹14–24 LPA</td><td>₹28–48 LPA</td></tr>
+                            <tr><td>Digital Marketer</td><td>₹3–6 LPA</td><td>₹8–16 LPA</td><td>₹18–30 LPA</td></tr>
+                            <tr><td>Finance Analyst</td><td>₹4–8 LPA</td><td>₹10–18 LPA</td><td>₹20–35 LPA</td></tr>
+                            <tr><td>UX/UI Designer</td><td>₹4–7 LPA</td><td>₹9–18 LPA</td><td>₹20–35 LPA</td></tr>
+                            <tr><td>MBBS / Doctor</td><td>₹6–10 LPA</td><td>₹15–30 LPA</td><td>₹40–80 LPA</td></tr>
+                            <tr><td>Chartered Accountant</td><td>₹5–9 LPA</td><td>₹12–22 LPA</td><td>₹25–50 LPA</td></tr>
+                            <tr><td>Product Manager</td><td>₹8–14 LPA</td><td>₹18–30 LPA</td><td>₹35–70 LPA</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="t-pane" id="tr-emerging">
+                <div class="egrid">
+                    <div class="ecard"><div class="etitle">🧬 Generative AI &amp; Prompt Engineering</div><div class="edesc">Fastest-growing field of 2024–25. Companies hiring prompt engineers, AI trainers, LLM fine-tuning specialists.</div><div class="etags"><span class="etag">LLMs</span><span class="etag">RAG</span><span class="etag">LangChain</span><span class="etag">GPT API</span></div></div>
+                    <div class="ecard"><div class="etitle">🔗 Blockchain &amp; Web3</div><div class="edesc">DeFi, NFTs and smart contracts creating new developer roles in fintech, gaming and supply chain.</div><div class="etags"><span class="etag">Solidity</span><span class="etag">Ethereum</span><span class="etag">DeFi</span><span class="etag">Smart Contracts</span></div></div>
+                    <div class="ecard"><div class="etitle">🥽 AR / VR &amp; Metaverse</div><div class="edesc">Extended reality developers in high demand for education, gaming and enterprise training simulations.</div><div class="etags"><span class="etag">Unity</span><span class="etag">Unreal Engine</span><span class="etag">WebXR</span><span class="etag">3D Modeling</span></div></div>
+                    <div class="ecard"><div class="etitle">🌱 Green Tech &amp; Sustainability</div><div class="edesc">India's climate goals driving jobs in renewable energy, carbon accounting and ESG consulting.</div><div class="etags"><span class="etag">Solar Energy</span><span class="etag">ESG</span><span class="etag">Carbon Credits</span><span class="etag">EV Tech</span></div></div>
+                    <div class="ecard"><div class="etitle">🤖 Robotics &amp; Automation</div><div class="edesc">Industrial automation and RPA creating demand for robotics engineers and automation specialists.</div><div class="etags"><span class="etag">RPA</span><span class="etag">IoT</span><span class="etag">ROS</span><span class="etag">PLC</span></div></div>
+                    <div class="ecard"><div class="etitle">🧠 Quantum Computing</div><div class="edesc">Govt and tech giants investing heavily — early career movers in quantum research have huge advantage.</div><div class="etags"><span class="etag">Qiskit</span><span class="etag">Linear Algebra</span><span class="etag">Cryptography</span><span class="etag">Research</span></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="sec-title">🕒 Prediction History</div>
+            <div id="histList"></div>
+        </div>
+
+    </div>
+    <script>
+        function showCareerSection() { document.getElementById('careerSection').style.display = 'block'; document.getElementById('trendsPanel').style.display = 'none'; document.getElementById('careerSection').scrollIntoView({ behavior: 'smooth' }); }
+        function showTrendsSection() { document.getElementById('careerSection').style.display = 'none'; document.getElementById('trendsPanel').style.display = 'block'; document.getElementById('trendsPanel').scrollIntoView({ behavior: 'smooth' }); }
+        function swTrTab(name, btn) { document.querySelectorAll('.t-pane').forEach(p => p.classList.remove('active')); document.querySelectorAll('.t-tab').forEach(b => b.classList.remove('active')); document.getElementById('tr-' + name).classList.add('active'); btn.classList.add('active'); }
+
+        const CAREER_DB = { science: { analytical: { degree: 'B.Tech Computer Science', spec: 'Data Science & AI', jobs: ['Data Scientist', 'ML Engineer', 'AI Researcher', 'Software Engineer'] }, technical: { degree: 'B.Tech Computer Science', spec: 'Software Engineering', jobs: ['Backend Developer', 'Cloud Engineer', 'DevOps Engineer', 'Systems Architect'] }, creative: { degree: 'B.Tech Computer Science', spec: 'UX Engineering & Design', jobs: ['UX Engineer', 'Product Designer', 'Frontend Developer', 'UI Developer'] }, social: { degree: 'B.Tech IT', spec: 'Business & Technology Management', jobs: ['IT Consultant', 'Product Manager', 'Business Analyst', 'Scrum Master'] }, entrepreneurial: { degree: 'B.Tech + MBA', spec: 'Tech Entrepreneurship', jobs: ['Tech Entrepreneur', 'Product Lead', 'Startup CTO', 'VC Analyst'] } }, 'science-bio': { analytical: { degree: 'MBBS / B.Pharm', spec: 'Clinical Research & Medicine', jobs: ['Doctor', 'Clinical Researcher', 'Pharmacologist', 'Medical Scientist'] }, technical: { degree: 'B.Tech Biomedical Engineering', spec: 'Medical Devices & HealthTech', jobs: ['Biomedical Engineer', 'Health Tech Developer', 'Medical Device Designer', 'Biomechanics Engineer'] }, creative: { degree: 'B.Sc. Biotechnology', spec: 'Genetic Engineering', jobs: ['Genetic Engineer', 'Lab Scientist', 'Biotech Researcher', 'Biochemist'] }, social: { degree: 'MBBS / BDS', spec: 'Healthcare & Public Health', jobs: ['Doctor', 'Dentist', 'Public Health Officer', 'Healthcare Manager'] }, entrepreneurial: { degree: 'B.Sc. Biotechnology + MBA', spec: 'HealthTech Entrepreneurship', jobs: ['HealthTech Founder', 'Biotech Consultant', 'Medical Startup CEO', 'Health Policy Analyst'] } }, commerce: { analytical: { degree: 'B.Com (Hons) / CA', spec: 'Finance & Accounting', jobs: ['Chartered Accountant', 'Financial Analyst', 'Auditor', 'Tax Consultant'] }, technical: { degree: 'BBA + MCA', spec: 'FinTech & Business Analytics', jobs: ['Data Scientist', 'FinTech Developer', 'Business Analyst', 'ERP Consultant'] }, creative: { degree: 'BBA Marketing', spec: 'Brand & Digital Marketing', jobs: ['Brand Manager', 'Digital Marketer', 'Content Strategist', 'Social Media Manager'] }, social: { degree: 'BBA / MBA HR', spec: 'Human Resources Management', jobs: ['HR Manager', 'Talent Acquisition Lead', 'Corporate Trainer', 'OD Consultant'] }, entrepreneurial: { degree: 'BBA + MBA', spec: 'Business Management & Entrepreneurship', jobs: ['Entrepreneur', 'Business Consultant', 'Marketing Director', 'Startup Founder'] } }, arts: { analytical: { degree: 'BA Economics / B.Sc. Psychology', spec: 'Research & Policy Analysis', jobs: ['Policy Analyst', 'Economist', 'Social Researcher', 'Psychologist'] }, technical: { degree: 'BA + BCA', spec: 'Digital Humanities & Media Technology', jobs: ['Web Developer', 'Digital Archivist', 'Content Technologist', 'UX Writer'] }, creative: { degree: 'BA Fine Arts / BDes', spec: 'Design & Visual Communication', jobs: ['Graphic Designer', 'Art Director', 'Animator', 'Illustrator'] }, social: { degree: 'BA Political Science / Social Work', spec: 'Social Impact & Policy', jobs: ['Social Worker', 'NGO Manager', 'Civil Services Officer', 'Community Developer'] }, entrepreneurial: { degree: 'BA + MBA', spec: 'Creative Entrepreneurship & Media', jobs: ['Media Entrepreneur', 'Content Creator', 'Event Manager', 'Advertising Director'] } } };
+        const STREAM_SUBJ = { science: ['Mathematics', 'Physics', 'Chemistry', 'Computer Science'], 'science-bio': ['Biology', 'Physics', 'Chemistry', 'Mathematics'], commerce: ['Accountancy', 'Business Studies', 'Economics', 'Mathematics'], arts: ['History', 'Geography', 'Political Science', 'Economics'] };
+
+        const JOB_COURSES = { 'data scientist': [{ pl: 'NPTEL', pc: 'pn', ic: '🏛️', name: 'Machine Learning Fundamentals – IIT Kharagpur', meta: 'Free · 12 weeks · Certificate · Prof. Pabitra Mitra', url: 'https://nptel.ac.in/courses/106105152' }, { pl: 'Coursera', pc: 'pc', ic: '📘', name: 'IBM Data Science Professional Certificate', meta: '4.6★ · 10 courses · Free audit', url: 'https://coursera.org/professional-certificates/ibm-data-science' }, { pl: 'Udemy', pc: 'pu', ic: '🎓', name: 'Python for Data Science & ML Bootcamp 2025', meta: '4.7★ · Bestseller · 25 hours · ₹499', url: 'https://udemy.com/course/python-for-data-science-and-machine-learning-bootcamp/' }, { pl: 'edX', pc: 'pe', ic: '🎯', name: 'Data Science MicroMasters – UC San Diego', meta: 'Professional Certificate · Paid · University-grade', url: 'https://edx.org/micromasters/uc-san-diegox-data-science' }, { pl: 'freeCodeCamp', pc: 'pf', ic: '🆓', name: 'Data Analysis with Python – Full Course', meta: 'Free · 10 hours · Project-based', url: 'https://freecodecamp.org/learn/data-analysis-with-python/' }, { pl: 'YouTube', pc: 'py', ic: '▶️', name: 'Data Science Full Course 2025 – Simplilearn', meta: 'Free · 10 hours · Hindi + English', url: 'https://youtube.com/watch?v=ua-CiDNNj30' }], 'ml engineer': [{ pl: 'NPTEL', pc: 'pn', ic: '🏛️', name: 'Machine Learning – IIT Madras (NPTEL)', meta: 'Free · 8 weeks · Certificate · Highly Rated', url: 'https://nptel.ac.in/courses/106106139' }, { pl: 'Coursera', pc: 'pc', ic: '📘', name: 'Machine Learning Specialization – Stanford / Andrew Ng', meta: '4.9★ · Industry Standard · Free audit', url: 'https://coursera.org/specializations/machine-learning-introduction' }, { pl: 'Udemy', pc: 'pu', ic: '🎓', name: 'Machine Learning A-Z 2025 – Hands-on Python', meta: '4.5★ · Bestseller · 44 hours · ₹499', url: 'https://udemy.com/course/machinelearning/' }, { pl: 'edX', pc: 'pe', ic: '🎯', name: 'Professional Cert. in ML – MIT', meta: 'Self-paced · Advanced · Paid', url: 'https://edx.org/professional-certificate/mitx-machine-learning-data-science' }, { pl: 'freeCodeCamp', pc: 'pf', ic: '🆓', name: 'Machine Learning with Python – freeCodeCamp Cert.', meta: 'Free · 300 hrs · Project-based', url: 'https://freecodecamp.org/learn/machine-learning-with-python/' }, { pl: 'YouTube', pc: 'py', ic: '▶️', name: 'ML Full Course – CampusX (Hindi) 2025', meta: 'Free · 100+ hours · Best Hindi ML resource', url: 'https://youtube.com/@campusx-official' }], 'software engineer': [{ pl: 'NPTEL', pc: 'pn', ic: '🏛️', name: 'Programming in Java – IIT Kharagpur (NPTEL)', meta: 'Free · 12 weeks · Certificate', url: 'https://nptel.ac.in/courses/106105191' }, { pl: 'Coursera', pc: 'pc', ic: '📘', name: 'CS Specialization – University of Michigan', meta: '4.8★ · 6 courses · Free audit', url: 'https://coursera.org/specializations/python-3-programming' }, { pl: 'Udemy', pc: 'pu', ic: '🎓', name: 'The Complete Java Developer Course 2025', meta: '4.7★ · 80 hours · Bestseller · ₹499', url: 'https://udemy.com/course/java-the-complete-java-developer-course/' }, { pl: 'edX', pc: 'pe', ic: '🎯', name: 'CS MicroBachelors – MIT', meta: 'University-grade · Self-paced', url: 'https://edx.org/microbachelors/mitx-computational-thinking-using-python' }, { pl: 'freeCodeCamp', pc: 'pf', ic: '🆓', name: 'JavaScript Full Course – freeCodeCamp Certification', meta: 'Free · 300 hours · Project-based', url: 'https://freecodecamp.org/learn/javascript-algorithms-and-data-structures/' }, { pl: 'YouTube', pc: 'py', ic: '▶️', name: 'CS50 Harvard 2024 – Free Full Course', meta: 'Free · 25 hours · Best CS intro ever', url: 'https://youtube.com/watch?v=8mAITcNt710' }], 'digital marketer': [{ pl: 'NPTEL', pc: 'pn', ic: '🏛️', name: 'Digital Marketing – IIT Kharagpur (NPTEL)', meta: 'Free · 8 weeks · Certificate · SEO+Social', url: 'https://nptel.ac.in/courses/110105098' }, { pl: 'Coursera', pc: 'pc', ic: '📘', name: 'Google Digital Marketing & E-commerce Cert.', meta: '4.8★ · 7 courses · Google-endorsed', url: 'https://coursera.org/professional-certificates/google-digital-marketing-ecommerce' }, { pl: 'Udemy', pc: 'pu', ic: '🎓', name: 'The Complete Digital Marketing Course 2025', meta: '4.5★ · 22 hours · Bestseller · ₹499', url: 'https://udemy.com/course/learn-digital-marketing-course/' }, { pl: 'edX', pc: 'pe', ic: '🎯', name: 'Digital Marketing MicroMasters – Curtin Uni', meta: 'University-level · 4 courses · Paid', url: 'https://edx.org/micromasters/curtinx-digital-marketing' }, { pl: 'freeCodeCamp', pc: 'pf', ic: '🆓', name: 'Digital Marketing Full Course – freeCodeCamp', meta: 'Free · 6 hours', url: 'https://youtube.com/watch?v=nU-IIXBWlS4' }, { pl: 'YouTube', pc: 'py', ic: '▶️', name: 'Digital Marketing Full Course – WsCube Tech', meta: 'Free · Hindi · 10+ hours', url: 'https://youtube.com/@wscubetech' }], 'chartered accountant': [{ pl: 'NPTEL', pc: 'pn', ic: '🏛️', name: 'Financial Accounting – IIT Madras (NPTEL)', meta: 'Free · 12 weeks · Certificate', url: 'https://nptel.ac.in/courses/110106049' }, { pl: 'Coursera', pc: 'pc', ic: '📘', name: 'Financial Accounting – Wharton School', meta: '4.8★ · Free audit · 4 weeks', url: 'https://coursera.org/learn/wharton-accounting' }, { pl: 'Udemy', pc: 'pu', ic: '🎓', name: 'CA Foundation Complete Prep 2025', meta: '4.7★ · 80 hours · ₹499 · All subjects', url: 'https://udemy.com/course/ca-foundation/' }, { pl: 'edX', pc: 'pe', ic: '🎯', name: 'Financial Accounting – IIM Bangalore', meta: 'IIM Bangalore · Free audit', url: 'https://edx.org/course/financial-accounting-iimbx-fa101x-0' }, { pl: 'freeCodeCamp', pc: 'pf', ic: '🆓', name: 'Accounting Basics Full Course – freeCodeCamp', meta: 'Free · 2 hours', url: 'https://youtube.com/watch?v=yYX4bvQSqbo' }, { pl: 'YouTube', pc: 'py', ic: '▶️', name: 'CA Wallah – CA Foundation + Intermediate', meta: 'Free · Hindi · Best CA prep channel India', url: 'https://youtube.com/@cawallah' }], 'doctor': [{ pl: 'NPTEL', pc: 'pn', ic: '🏛️', name: 'Biochemistry – IIT Kharagpur (NPTEL)', meta: 'Free · 8 weeks · Certificate', url: 'https://nptel.ac.in/courses/102105048' }, { pl: 'Coursera', pc: 'pc', ic: '📘', name: 'Anatomy Specialization – University of Michigan', meta: '4.9★ · Free audit · 5 months', url: 'https://coursera.org/specializations/anatomy' }, { pl: 'Udemy', pc: 'pu', ic: '🎓', name: 'USMLE Step 1 Complete Preparation 2025', meta: '4.8★ · 40 hours · ₹799', url: 'https://udemy.com/course/usmle-step-1/' }, { pl: 'edX', pc: 'pe', ic: '🎯', name: 'Medical Neuroscience – Duke University', meta: 'Free audit · 12 weeks', url: 'https://edx.org/course/medical-neuroscience' }, { pl: 'freeCodeCamp', pc: 'pf', ic: '🆓', name: 'Biology & Medicine Lectures – Khan Academy', meta: 'Free · Pre-clinical & clinical', url: 'https://youtube.com/watch?v=_5-htR1Y0xM' }, { pl: 'YouTube', pc: 'py', ic: '▶️', name: 'Osmosis – Medical Education Channel', meta: 'Free · 1000+ videos · Best MBBS visual learning', url: 'https://youtube.com/c/osmosis' }], 'graphic designer': [{ pl: 'NPTEL', pc: 'pn', ic: '🏛️', name: 'Design Thinking & Creativity – IIT (NPTEL)', meta: 'Free · 8 weeks · Certificate', url: 'https://nptel.ac.in/courses/109104109' }, { pl: 'Coursera', pc: 'pc', ic: '📘', name: 'Graphic Design Specialization – CalArts', meta: '4.7★ · Free audit · 6 months', url: 'https://coursera.org/specializations/graphic-design' }, { pl: 'Udemy', pc: 'pu', ic: '🎓', name: 'Adobe Illustrator CC – Advanced Training 2025', meta: '4.8★ · 15 hours · ₹499', url: 'https://udemy.com/course/adobe-illustrator-cc-advanced-training/' }, { pl: 'edX', pc: 'pe', ic: '🎯', name: 'Visual Communication Design – RIT', meta: 'Professional Certificate · Paid', url: 'https://edx.org/professional-certificate/ritx-visual-communication-design' }, { pl: 'freeCodeCamp', pc: 'pf', ic: '🆓', name: 'Responsive Web Design Cert. – HTML + CSS', meta: 'Free · 300 hours', url: 'https://freecodecamp.org/learn/2022/responsive-web-design/' }, { pl: 'YouTube', pc: 'py', ic: '▶️', name: 'Graphic Design Full Course 2025 – Will Paterson', meta: 'Free · Beginner to Professional', url: 'https://youtube.com/@Will.Paterson' }], 'web developer': [{ pl: 'NPTEL', pc: 'pn', ic: '🏛️', name: 'Web Technologies – IIT Kharagpur (NPTEL)', meta: 'Free · 12 weeks · Certificate', url: 'https://nptel.ac.in/courses/106105084' }, { pl: 'Coursera', pc: 'pc', ic: '📘', name: 'Meta Frontend Developer Certificate', meta: '4.8★ · 9 courses · Free audit', url: 'https://coursera.org/professional-certificates/meta-front-end-developer' }, { pl: 'Udemy', pc: 'pu', ic: '🎓', name: 'Complete Web Developer Bootcamp 2025 – Colt Steele', meta: '4.7★ · Bestseller · 65 hours · ₹499', url: 'https://udemy.com/course/the-complete-web-development-bootcamp/' }, { pl: 'edX', pc: 'pe', ic: '🎯', name: 'CS MicroBachelors – MIT', meta: 'University-level · Paid', url: 'https://edx.org/microbachelors/mitx-computational-thinking-using-python' }, { pl: 'freeCodeCamp', pc: 'pf', ic: '🆓', name: 'Full Stack Web Development – freeCodeCamp', meta: 'Free · 300 hours · Full stack cert.', url: 'https://freecodecamp.org/learn' }, { pl: 'YouTube', pc: 'py', ic: '▶️', name: 'Web Dev Full Course 2025 – Traversy Media', meta: 'Free · Modern HTML CSS JS React Node', url: 'https://youtube.com/@TraversyMedia' }] };
+
+        const DEFAULT_COURSES = [{ pl: 'NPTEL', pc: 'pn', ic: '🏛️', name: 'Browse All NPTEL Courses – Free IIT/IISc', meta: 'Free · Certificates · All subjects', url: 'https://nptel.ac.in' }, { pl: 'Coursera', pc: 'pc', ic: '📘', name: 'Browse Courses by Topic – Coursera', meta: 'Thousands of free & paid courses', url: 'https://coursera.org' }, { pl: 'Udemy', pc: 'pu', ic: '🎓', name: 'Top Rated Courses in Your Field', meta: 'Starting ₹399 · Lifetime access', url: 'https://udemy.com' }, { pl: 'edX', pc: 'pe', ic: '🎯', name: 'University Courses – MIT, Harvard, IIM', meta: 'Free audit available', url: 'https://edx.org' }, { pl: 'freeCodeCamp', pc: 'pf', ic: '🆓', name: '100% Free Certifications – freeCodeCamp', meta: 'Free · Project-based', url: 'https://freecodecamp.org' }, { pl: 'YouTube', pc: 'py', ic: '▶️', name: 'Free Educational Content – Any Topic', meta: 'Free · Any language', url: 'https://youtube.com' }];
+
+        const JOB_INTERNSHIPS = { 'data scientist': [{ pl: 'Internshala', pc: 'pi2', ic: '💼', name: 'Data Science Internship – 300+ listings', meta: '₹10K–30K/month · Python/ML skills needed', url: 'https://internshala.com/internships/data-science-internship' }, { pl: 'LinkedIn', pc: 'pl', ic: '🔗', name: 'Junior Data Scientist – MNCs & Startups', meta: 'Paid · 3–6 months · Portfolio required', url: 'https://linkedin.com/jobs/data-scientist-intern-jobs' }, { pl: 'LetsIntern', pc: 'pli', ic: '🚀', name: 'Data Analytics Intern – Immediate Joining', meta: '₹8K–25K/month · Multiple locations', url: 'https://letsintern.com/i/data-science-internship' }, { pl: 'Internshala', pc: 'pi2', ic: '💼', name: 'AI/ML Research Internship – IITs & Startups', meta: 'Stipend + certificate', url: 'https://internshala.com/internships/machine-learning-internship' }], 'default': [{ pl: 'Internshala', pc: 'pi2', ic: '💼', name: 'Browse All Internships – 10,000+ listings', meta: 'All fields · Paid · Remote available', url: 'https://internshala.com/internships' }, { pl: 'LinkedIn', pc: 'pl', ic: '🔗', name: 'LinkedIn Internship Listings – India', meta: 'Filter by field, location & stipend', url: 'https://linkedin.com/jobs/intern-jobs-india' }, { pl: 'LetsIntern', pc: 'pli', ic: '🚀', name: "LetsIntern – India's Internship Hub", meta: 'Verified companies · Remote + On-site', url: 'https://letsintern.com' }, { pl: 'Internshala', pc: 'pi2', ic: '💼', name: 'Work from Home Internships 2025', meta: 'Remote roles · All domains', url: 'https://internshala.com/internships/work-from-home-internship' }] };
+
+        let selPersonality = '';
+        window.onload = function () { const email = sessionStorage.getItem('userEmail') || localStorage.getItem('userEmail') || ''; if (!email && !sessionStorage.getItem('userID') && !localStorage.getItem('userID')) { window.location.href = 'index.html'; return; } document.getElementById('navEmail').textContent = email; const n = email.split('@')[0]; document.getElementById('wName').textContent = n.charAt(0).toUpperCase() + n.slice(1); renderHistory(); };
+        function updateSubs() { const s = document.getElementById('stream').value; const subs = STREAM_SUBJ[s] || ['Subject 1', 'Subject 2', 'Subject 3', 'Subject 4']; for (let i = 1; i <= 4; i++) { document.getElementById('s' + i + 'l').textContent = subs[i - 1]; document.getElementById('s' + i).placeholder = 'Marks'; } }
+        function selP(btn, type) { document.querySelectorAll('.pbtn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); selPersonality = type; }
+        async function findCareer() { const stream_val = document.getElementById('stream').value; const s1 = +document.getElementById('s1').value || 0; const s2 = +document.getElementById('s2').value || 0; const s3 = +document.getElementById('s3').value || 0; const s4 = +document.getElementById('s4').value || 0; if (!stream_val) { alert('Please select your Higher Secondary Stream.'); return; } if (!selPersonality) { alert('Please select your personality type.'); return; } if (!s1 && !s2 && !s3 && !s4) { alert('Please enter at least one subject mark.'); return; } const btn = document.getElementById('findBtn'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Analyzing your profile...'; const stream = stream_val; const marks = [s1, s2, s3, s4].filter(m => m > 0); const avg = marks.reduce((a, b) => a + b, 0) / marks.length; const conf = Math.min(95, Math.round(avg * 0.82 + 16)); const sDB = CAREER_DB[stream] || CAREER_DB['science']; const res = sDB[selPersonality] || sDB['analytical']; let degree = res.degree, spec = res.spec, jobs = [...res.jobs]; try { const r = await Promise.race([fetch('/predict', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ stream, marks: { s1, s2, s3, s4 }, personality: selPersonality, percentage: avg }) }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 3000))]); if (r.ok) { const d = await r.json(); if (d.careerPath) { const p = d.careerPath.split('|'); if (p[0]) degree = p[0]; if (p[1]) spec = p[1]; if (p[4]) jobs = p[4].split(',').map(j => j.trim()).filter(Boolean); } } } catch (e) { } showResult(degree, spec, jobs, conf, stream_val, selPersonality, avg); btn.disabled = false; btn.innerHTML = '🔮 Find My Career Path'; }
+        function getCoursesForJobs(jobs) { for (const job of jobs) { const key = job.toLowerCase(); if (JOB_COURSES[key]) return JOB_COURSES[key]; } for (const job of jobs) { const jl = job.toLowerCase(); for (const k of Object.keys(JOB_COURSES)) { if (jl.includes(k) || k.includes(jl.split(' ')[0])) return JOB_COURSES[k]; } } return DEFAULT_COURSES; }
+        function getInternshipsForJobs(jobs) { for (const job of jobs) { const key = job.toLowerCase(); if (JOB_INTERNSHIPS[key]) return JOB_INTERNSHIPS[key]; for (const k of Object.keys(JOB_INTERNSHIPS)) { if (key.includes(k.split(' ')[0])) return JOB_INTERNSHIPS[k]; } } return JOB_INTERNSHIPS['default']; }
+        function showResult(degree, spec, jobs, conf, stream, personality, avg) { document.getElementById('rDeg').textContent = degree; document.getElementById('rSpec').textContent = '📍 Specialization: ' + spec; document.getElementById('rConf').textContent = '🎯 ' + conf + '% Match'; const jr = document.getElementById('rJobs'); jr.innerHTML = ''; jobs.forEach(j => { const s = document.createElement('span'); s.className = 'jtag'; s.textContent = j; jr.appendChild(s); }); renderCards('rCourses', getCoursesForJobs(jobs)); renderCards('rIntern', getInternshipsForJobs(jobs)); const rb = document.getElementById('resultBox'); rb.style.display = 'block'; rb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); const hist = JSON.parse(localStorage.getItem('careerHistory') || '[]'); hist.unshift({ degree, spec, stream, personality, confidence: conf, avgMark: Math.round(avg * 10) / 10, timestamp: new Date().toISOString() }); if (hist.length > 10) hist.splice(10); localStorage.setItem('careerHistory', JSON.stringify(hist)); renderHistory(); const uid = sessionStorage.getItem('userID') || localStorage.getItem('userID'); if (uid) fetch('/api/profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userID: uid, stream, personality, avgMark: avg, degree, spec }) }).catch(() => { }); }
+        function renderCards(id, items) { const c = document.getElementById(id); c.innerHTML = ''; items.forEach(item => { const a = document.createElement('a'); a.className = 'lcard'; a.href = item.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.innerHTML = `<span class="licon">${item.ic}</span><div class="linfo"><div class="lpl ${item.pc}">${item.pl}</div><div class="lname">${item.name}</div><div class="lmeta">${item.meta}</div></div>`; c.appendChild(a); }); }
+        function renderHistory() { const hist = JSON.parse(localStorage.getItem('careerHistory') || '[]'); const c = document.getElementById('histList'); if (!hist.length) { c.innerHTML = '<div class="no-h">No predictions yet. Discover your career path above! 🚀</div>'; return; } c.innerHTML = ''; hist.forEach(item => { const d = document.createElement('div'); d.className = 'hitem'; const dt = new Date(item.timestamp); const ds = dt.toLocaleDateString('en-IN') + ', ' + dt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }); d.innerHTML = `<div><div class="hdeg">${item.degree}</div><div class="hmeta">${item.stream || ''} · ${item.personality || ''} · Avg ${item.avgMark || ''}%</div></div><div class="hr2"><div class="hconf">${item.confidence}%</div><div class="hdate">${ds}</div></div>`; c.appendChild(d); }); }
+        function logout() { sessionStorage.clear(); localStorage.removeItem('userEmail'); localStorage.removeItem('userID'); window.location.href = 'landing.html'; }
+    </script>
+</body>
+</html>

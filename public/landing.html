@@ -1,0 +1,458 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>CareerCompass – Find Your Path</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f3eeff;
+            --bg2: #ebe1fd;
+            --card: #ffffff;
+            --card2: #f9f5ff;
+            --border: #d9cef5;
+            --border2: #c5b6ef;
+            --violet: #7c3aed;
+            --violet2: #9d67f5;
+            --violet-l: #a78bfa;
+            --violet-ll: #c4b5fd;
+            --violet-p: #ede9fe;
+            --violet-m: #6d28d9;
+            --text: #2d0f6b;
+            --text2: #3b1f72;
+            --text3: #5a3a8a;
+            --shadow: 0 2px 20px rgba(124,58,237,0.1);
+            --shadow2: 0 8px 36px rgba(124,58,237,0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans',sans-serif;
+            font-weight: 400;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #fff;
+            border-bottom: 1.5px solid var(--border);
+            box-shadow: 0 2px 14px rgba(124,58,237,0.07);
+        }
+
+        .brand {
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--violet);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: var(--violet-p);
+            border: 1.5px solid var(--violet-ll);
+            color: var(--violet);
+            padding: 9px 22px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'DM Sans',sans-serif;
+            transition: all .2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+            .nav-btn:hover {
+                background: var(--violet);
+                color: #fff;
+                border-color: var(--violet);
+            }
+
+        .hero {
+            text-align: center;
+            padding: 90px 20px 70px;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--violet-p);
+            border: 1.5px solid var(--violet-ll);
+            padding: 7px 18px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--violet);
+            letter-spacing: .5px;
+            margin-bottom: 26px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+            .hero h1 span {
+                color: var(--violet);
+            }
+
+        .hero p {
+            font-size: 16px;
+            color: var(--text3);
+            font-weight: 500;
+            max-width: 560px;
+            margin: 0 auto 34px;
+            line-height: 1.65;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-main {
+            background: linear-gradient(135deg,var(--violet),var(--violet2));
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'DM Sans',sans-serif;
+            transition: all .22s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 18px rgba(124,58,237,0.3);
+        }
+
+            .btn-main:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 30px rgba(124,58,237,0.4);
+            }
+
+        .btn-ghost {
+            background: var(--card);
+            border: 1.5px solid var(--border2);
+            color: var(--text2);
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: 'DM Sans',sans-serif;
+            transition: all .22s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+            .btn-ghost:hover {
+                border-color: var(--violet);
+                color: var(--violet);
+            }
+
+        .section-wrap {
+            padding: 80px 20px;
+            max-width: 940px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--violet2);
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: var(--text3);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 48px;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        .step {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            text-align: center;
+            transition: all .25s;
+            box-shadow: var(--shadow);
+        }
+
+            .step:hover {
+                border-color: var(--border2);
+                transform: translateY(-3px);
+                box-shadow: var(--shadow2);
+            }
+
+        .step-num {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg,var(--violet),var(--violet2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-weight: 700;
+            font-size: 15px;
+            color: #fff;
+        }
+
+        .step h3 {
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .step p {
+            font-size: 12.5px;
+            color: var(--text3);
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .fgrid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 16px;
+        }
+
+        .fc {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all .25s;
+            box-shadow: var(--shadow);
+        }
+
+            .fc:hover {
+                border-color: var(--border2);
+                box-shadow: var(--shadow2);
+            }
+
+        .fc-icon {
+            font-size: 28px;
+            margin-bottom: 14px;
+        }
+
+        .fc h4 {
+            font-size: 13.5px;
+            color: var(--text);
+            margin-bottom: 7px;
+            font-weight: 700;
+        }
+
+        .fc p {
+            font-size: 12px;
+            color: var(--text3);
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .cta {
+            padding: 70px 20px 90px;
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg,var(--violet-p) 0%,var(--bg2) 100%);
+            border: 1.5px solid var(--violet-ll);
+            border-radius: 24px;
+            padding: 60px 40px;
+            box-shadow: var(--shadow2);
+        }
+
+        .cta h2 {
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 14px;
+        }
+
+        .cta p {
+            font-size: 14px;
+            color: var(--text3);
+            font-weight: 500;
+            margin-bottom: 28px;
+            line-height: 1.65;
+        }
+
+        footer {
+            border-top: 1.5px solid var(--border);
+            background: #fff;
+            padding: 24px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .foot-brand {
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 18px;
+            color: var(--violet);
+            font-weight: 700;
+        }
+
+        .foot-note {
+            font-size: 12px;
+            color: var(--text3);
+            font-weight: 500;
+        }
+
+        @media(max-width:768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .steps, .fgrid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 0 16px;
+            }
+
+            .section-wrap {
+                padding: 60px 16px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+                padding: 20px;
+            }
+        }
+
+        @media(max-width:480px) {
+            .hero {
+                padding: 60px 16px 50px;
+            }
+
+                .hero h1 {
+                    font-size: 30px;
+                }
+
+            .cta-box {
+                padding: 40px 20px;
+            }
+
+            .cta h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="brand">🧭 CareerCompass</div>
+        <a class="nav-btn" href="index.html">Sign In / Register</a>
+    </nav>
+    <div class="hero">
+        <div class="hero-tag">✨ No Limits for Learnings</div>
+        <h1>Discover Your <span>Perfect Career Path</span> with Confidence</h1>
+        <p>Enter your stream, marks and personality. Our ML model trained on 100,000+ job records maps your ideal degree — from college to career.</p>
+        <div class="hero-btns">
+            <a class="btn-main" href="index.html">🚀 Get Started — Free</a>
+            <a class="btn-ghost" href="index.html">Sign In to Dashboard</a>
+        </div>
+    </div>
+    <div class="section-wrap">
+        <div class="section-label">How It Works</div>
+        <div class="section-title">Three Steps to Your Future</div>
+        <p class="section-sub">From your marks to a complete career roadmap in under 60 seconds.</p>
+        <div class="steps">
+            <div class="step"><div class="step-num">1</div><h3>Enter Your Profile</h3><p>Select your 11th &amp; 12th stream, enter subject marks and pick your personality type — analytical, creative, social, technical or entrepreneurial.</p></div>
+            <div class="step"><div class="step-num">2</div><h3>ML Prediction</h3><p>Our model trained on 100K+ job records analyses your inputs and recommends your ideal college degree and specialization.</p></div>
+            <div class="step"><div class="step-num">3</div><h3>Get Your Roadmap</h3><p>Receive job opportunities, platform-specific courses from NPTEL/Coursera/Udemy/edX and internship listings matched to your career goal.</p></div>
+        </div>
+    </div>
+    <div class="section-wrap" style="padding-top:0;">
+        <div class="section-label">Features</div>
+        <div class="section-title" style="margin-bottom:40px;">Everything You Need</div>
+        <div class="fgrid">
+            <div class="fc"><div class="fc-icon">🧠</div><h4>ML-Powered Matching</h4><p>Classifier trained on 100,000 real job records gives accurate degree and career recommendations based on your unique profile.</p></div>
+            <div class="fc"><div class="fc-icon">📚</div><h4>Job-Specific Courses</h4><p>Courses from NPTEL, Coursera, Udemy, edX, freeCodeCamp and YouTube matched exactly to your predicted job role.</p></div>
+            <div class="fc"><div class="fc-icon">🏢</div><h4>Internship Links</h4><p>Curated internship listings from Internshala, LinkedIn and LetsIntern aligned to your career path.</p></div>
+            <div class="fc"><div class="fc-icon">📊</div><h4>Live Market Trends</h4><p>Job growth rates, salary benchmarks and emerging field analysis for India's 2025 job market across tech and non-tech sectors.</p></div>
+            <div class="fc"><div class="fc-icon">🕒</div><h4>Prediction History</h4><p>All your past predictions saved so you can compare results and track your career exploration journey over time.</p></div>
+            <div class="fc"><div class="fc-icon">🔒</div><h4>Secure &amp; Private</h4><p>Your data is stored securely. Each user account keeps predictions private and accessible only to you.</p></div>
+        </div>
+    </div>
+    <div class="cta">
+        <div class="cta-box">
+            <h2>Ready to Find Your Path?</h2>
+            <p>Let's discover the ideal career using CareerCompass. It's free, fast and accurate.</p>
+            <a class="btn-main" href="index.html">🚀 Start for Free</a>
+        </div>
+    </div>
+    <footer>
+        <div class="foot-brand">🧭 CareerCompass</div>
+        <div class="foot-note">© 2025 CareerCompass · ML-Powered Career Guidance</div>
+    </footer>
+</body>
+</html>

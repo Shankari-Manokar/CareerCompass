@@ -1,0 +1,278 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>CareerCompass – Sign In</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f3eeff;
+            --bg2: #ebe1fd;
+            --card: #ffffff;
+            --border: #d9cef5;
+            --border2: #c5b6ef;
+            --violet: #7c3aed;
+            --violet2: #9d67f5;
+            --violet-l: #a78bfa;
+            --violet-ll: #c4b5fd;
+            --violet-p: #ede9fe;
+            --violet-m: #6d28d9;
+            --text: #2d0f6b;
+            --text2: #3b1f72;
+            --text3: #5a3a8a;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans',sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-weight: 400;
+        }
+
+        .back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: var(--text3);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color .2s;
+            background: var(--card);
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            box-shadow: 0 2px 8px rgba(124,58,237,0.08);
+        }
+
+            .back:hover {
+                color: var(--violet);
+                border-color: var(--violet-ll);
+            }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+            .brand h1 {
+                font-family: 'Cormorant Garamond',serif;
+                font-size: 30px;
+                font-weight: 700;
+                color: var(--violet);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .brand p {
+                color: var(--text3);
+                font-size: 13.5px;
+                font-weight: 500;
+                margin-top: 6px;
+            }
+
+        .card {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 8px 40px rgba(124,58,237,0.12);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--bg2);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 26px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            color: var(--text3);
+            cursor: pointer;
+            border-radius: 9px;
+            font-size: 14px;
+            font-family: 'DM Sans',sans-serif;
+            font-weight: 600;
+            transition: all .2s;
+        }
+
+            .tab.active {
+                background: var(--violet);
+                color: #fff;
+                box-shadow: 0 2px 10px rgba(124,58,237,0.28);
+            }
+
+        .fg {
+            margin-bottom: 18px;
+        }
+
+        .fl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        input[type=email], input[type=password] {
+            width: 100%;
+            background: var(--bg2);
+            border: 1.5px solid var(--border);
+            color: var(--text);
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: 'DM Sans',sans-serif;
+            font-weight: 500;
+            outline: none;
+            transition: border-color .2s;
+        }
+
+        input:focus {
+            border-color: var(--violet2);
+        }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg,var(--violet),var(--violet2));
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'DM Sans',sans-serif;
+            transition: all .2s;
+            margin-top: 6px;
+            box-shadow: 0 4px 18px rgba(124,58,237,0.28);
+        }
+
+            .btn:hover {
+                opacity: .9;
+                transform: translateY(-1px);
+            }
+
+        .msg {
+            padding: 10px 14px;
+            border-radius: 9px;
+            font-size: 12.5px;
+            font-weight: 500;
+            margin-bottom: 14px;
+            display: none;
+        }
+
+            .msg.err {
+                background: #fef2f2;
+                border: 1.5px solid #fecaca;
+                color: #dc2626;
+            }
+
+            .msg.ok {
+                background: #f0fdf4;
+                border: 1.5px solid #bbf7d0;
+                color: #16a34a;
+            }
+
+        .note {
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--text3);
+            font-weight: 500;
+            margin-top: 16px;
+        }
+
+            .note span {
+                color: var(--violet);
+                cursor: pointer;
+                font-weight: 700;
+            }
+
+        .form-section {
+            display: none;
+        }
+
+            .form-section.active {
+                display: block;
+            }
+
+        @media(max-width:480px) {
+            .card {
+                padding: 24px 20px;
+            }
+
+            .brand h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a class="back" href="landing.html">← Back to Home</a>
+    <div class="container">
+        <div class="brand">
+            <h1>🧭 CareerCompass</h1>
+            <p>Sign in to discover your career path</p>
+        </div>
+        <div class="card">
+            <div class="tabs">
+                <button type="button" class="tab active" onclick="switchTab('login',this)">Sign In</button>
+                <button type="button" class="tab" onclick="switchTab('register',this)">Register</button>
+            </div>
+            <div class="form-section active" id="sec-login">
+                <div id="loginMsg" class="msg"></div>
+                <div class="fg"><label class="fl">Email Address</label><input type="email" id="lEmail" placeholder="your@email.com" onkeydown="if(event.key==='Enter')doLogin()"></div>
+                <div class="fg"><label class="fl">Password</label><input type="password" id="lPass" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+                <button type="button" class="btn" onclick="doLogin()">Sign In →</button>
+                <div class="note">Don't have an account? <span onclick="switchTab('register',document.querySelectorAll('.tab')[1])">Register here</span></div>
+            </div>
+            <div class="form-section" id="sec-register">
+                <div id="regMsg" class="msg"></div>
+                <div class="fg"><label class="fl">Email Address</label><input type="email" id="rEmail" placeholder="your@email.com"></div>
+                <div class="fg"><label class="fl">Password</label><input type="password" id="rPass" placeholder="Create a password (min 6 chars)" onkeydown="if(event.key==='Enter')doRegister()"></div>
+                <button type="button" class="btn" onclick="doRegister()">Create Account →</button>
+                <div class="note">Already have an account? <span onclick="switchTab('login',document.querySelectorAll('.tab')[0])">Sign in here</span></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function switchTab(name, btn) { document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active')); btn.classList.add('active'); document.getElementById('sec-' + name).classList.add('active'); }
+        function showMsg(id, text, type) { const el = document.getElementById(id); el.textContent = text; el.className = 'msg ' + type; el.style.display = 'block'; }
+        async function doLogin() { const email = document.getElementById('lEmail').value.trim(); const pass = document.getElementById('lPass').value; if (!email || !pass) { showMsg('loginMsg', 'Please fill in all fields.', 'err'); return; } try { const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password: pass }) }); const d = await r.json(); if (r.ok && d.userID) { sessionStorage.setItem('userEmail', email); sessionStorage.setItem('userID', d.userID); localStorage.setItem('userEmail', email); localStorage.setItem('userID', d.userID); window.location.href = 'dashboard.html'; } else { showMsg('loginMsg', d.error || 'Invalid email or password.', 'err'); } } catch (e) { showMsg('loginMsg', 'Server error. Please ensure server is running.', 'err'); } }
+        async function doRegister() { const email = document.getElementById('rEmail').value.trim(); const pass = document.getElementById('rPass').value; if (!email || !pass) { showMsg('regMsg', 'Please fill in all fields.', 'err'); return; } if (pass.length < 6) { showMsg('regMsg', 'Password must be at least 6 characters.', 'err'); return; } try { const r = await fetch('/api/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password: pass }) }); const d = await r.json(); if (r.ok) { showMsg('regMsg', '✅ Account created! You can now sign in.', 'ok'); setTimeout(() => switchTab('login', document.querySelectorAll('.tab')[0]), 1800); } else { showMsg('regMsg', d.error || 'Registration failed.', 'err'); } } catch (e) { showMsg('regMsg', 'Server error. Please ensure server is running.', 'err'); } }
+    </script>
+</body>
+</html>
